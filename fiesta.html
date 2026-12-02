@@ -466,20 +466,6 @@
 
     <div class="conditional" id="conditional-fields">
       <div class="field">
-        <label for="restriccion">Restricción alimentaria</label>
-        <select id="restriccion" name="restriccion">
-          <option value="ninguna">Ninguna</option>
-          <option value="vegetariano">Vegetariano</option>
-          <option value="vegano">Vegano</option>
-          <option value="sin_gluten">Sin gluten</option>
-          <option value="otra">Otra</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="alergias">Alergias</label>
-        <input type="text" id="alergias" name="alergias" placeholder="Ej. maní, mariscos...">
-      </div>
-      <div class="field">
         <label for="cancion">Qué canción quieres bailar esa noche?</label>
         <input type="text" id="cancion" name="cancion" placeholder="Artista - Canción">
       </div>
@@ -675,8 +661,8 @@
       hoja: "fiesta", // las respuestas de esta invitación van a la hoja "fiesta"
       nombre: fd.get("nombre") || "",
       asistira: asistira || "",
-      restriccion: asistira === "si" ? (fd.get("restriccion") || "") : "",
-      alergias: asistira === "si" ? (fd.get("alergias") || "") : "",
+      restriccion: "", // esta invitación no pregunta restricciones ni alergias;
+      alergias: "",    // se envían vacías para mantener el orden de columnas
       cancion: asistira === "si" ? (fd.get("cancion") || "") : "",
       mensaje: fd.get("mensaje") || ""
     };
